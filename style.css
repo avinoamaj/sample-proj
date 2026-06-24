@@ -21,6 +21,7 @@
   --color-card-bg: #FFFFFF;
   --color-button-bg: #FFE600;
   --color-filter-active: #00F0FF;
+  --bg-grid-color: rgba(0, 0, 0, 0.04);
   
   /* Neo-Brutalist Common Rules */
   --brutalist-border-thick: 4px solid var(--color-border);
@@ -46,6 +47,21 @@ body {
   text-align: right;
   padding-bottom: 5rem;
   overflow-x: hidden;
+  background-image: radial-gradient(var(--bg-grid-color) 1.5px, transparent 1.5px);
+  background-size: 32px 32px;
+  background-attachment: fixed;
+}
+
+/* Background Canvas styling */
+#bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  display: block;
 }
 
 /* Accessible Focus States */
@@ -411,6 +427,7 @@ body.dark-mode {
   --color-card-bg: #1E1E1E;
   --color-border: #FFFFFF;
   --color-shadow: var(--accent-pink);
+  --bg-grid-color: rgba(255, 255, 255, 0.04);
   
   background-color: var(--color-bg);
   color: var(--color-text);
