@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "הפעל שרת PHP ופתח דפדפן (Edge)",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:8000/index.html",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "Start PHP Server"
+    },
+    {
+      "name": "הפעל שרת PHP ופתח דפדפן (Chrome)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:8000/index.html",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "Start PHP Server"
+    }
+  ]
+}

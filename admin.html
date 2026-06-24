@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ניהול צוות | ממשק עריכה</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Admin Header Section -->
+  <header>
+    <div class="header-container admin-header">
+      <div class="admin-title-area">
+        <div class="logo-badge">מערכת ניהול 🛠️</div>
+        <h1>ממשק עריכת הצוות</h1>
+        <p class="intro-text" style="transform: none; margin-bottom: 0;">הוספה, הסרה, עריכה ושינוי סדר של חברי הצוות בענן/בשרת המקומי.</p>
+      </div>
+      <div class="admin-actions">
+        <a href="index.html" class="contact-link" style="background-color: var(--accent-pink);">
+          <span>צפייה באתר ⚡</span>
+        </a>
+        <button id="btn-reset-db" class="contact-link" style="background-color: var(--accent-orange); cursor: pointer;" aria-label="אפס את בסיס הנתונים להגדרות ברירת מחדל">
+          <span>אפס לברירת מחדל 🔄</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Grid Content -->
+  <main>
+    <div class="admin-layout">
+      
+      <!-- Right Side: Members List & Ordering -->
+      <section class="admin-card" aria-label="רשימת חברי צוות">
+        <h2 class="admin-card-title">סדר הצגת חברי הצוות</h2>
+        <div class="admin-list-container" id="admin-members-list">
+          <!-- Skeletons during loading -->
+          <div style="padding: 2rem; text-align: center; font-weight: 700;">טוען את רשימת הצוות... ⌛</div>
+        </div>
+      </section>
+
+      <!-- Left Side: Add / Edit Form -->
+      <section class="admin-card" aria-label="טופס עריכה והוספה">
+        <h2 class="admin-card-title" id="form-title">הוספת חבר צוות חדש</h2>
+        
+        <form id="member-form" novalidate>
+          <input type="hidden" id="member-id" value="">
+          
+          <div class="form-group">
+            <label class="form-label" for="member-name">שם מלא *</label>
+            <input type="text" id="member-name" class="form-input" required placeholder="לדוגמה: ישראל ישראלי">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="member-role">תפקיד *</label>
+            <input type="text" id="member-role" class="form-input" required placeholder="לדוגמה: מעצב מוצר ראשי">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="member-email">כתובת מייל *</label>
+            <input type="email" id="member-email" class="form-input" required placeholder="לדוגמה: israel@sample-proj.co.il">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="member-phone">מספר טלפון</label>
+            <input type="tel" id="member-phone" class="form-input" placeholder="לדוגמה: 050-1234567">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="member-image">נתיב לתמונה (או קישור)</label>
+            <input type="text" id="member-image" class="form-input" placeholder="assets/name.png (או קישור אינטרנט)">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="member-bio">מידע ביוגרפי *</label>
+            <textarea id="member-bio" class="form-textarea" required placeholder="כתוב כמה מילים על חבר הצוות, תחומי אחריות, תחביבים..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">צבע רקע לתמונה (נאו-ברוטליזם)</label>
+            <div class="color-selector">
+              <label class="color-option" style="background-color: var(--accent-yellow);" title="צהוב">
+                <input type="radio" name="member-color" value="yellow" checked>
+                <span class="checkmark"></span>
+              </label>
+              <label class="color-option" style="background-color: var(--accent-cyan);" title="כחול">
+                <input type="radio" name="member-color" value="cyan">
+                <span class="checkmark"></span>
+              </label>
+              <label class="color-option" style="background-color: var(--accent-green);" title="ירוק">
+                <input type="radio" name="member-color" value="green">
+                <span class="checkmark"></span>
+              </label>
+              <label class="color-option" style="background-color: var(--accent-pink);" title="ורוד">
+                <input type="radio" name="member-color" value="pink">
+                <span class="checkmark"></span>
+              </label>
+              <label class="color-option" style="background-color: var(--accent-orange);" title="כתום">
+                <input type="radio" name="member-color" value="orange">
+                <span class="checkmark"></span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit" id="btn-submit-text">הוסף צוות 💾</button>
+          <button type="button" class="btn-submit" id="btn-cancel-edit" style="background-color: #ccc; display: none; margin-top: 0.5rem;">ביטול עריכה ✖</button>
+        </form>
+      </section>
+
+    </div>
+
+    <!-- Extra dynamic feature: Contrast Mode Toggle -->
+    <div class="theme-toggle-container">
+      <button id="theme-toggle" class="theme-toggle-btn" aria-label="שנה ערכת צבעים">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <span>מצב כהה / ניגודיות</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="footer-logo">Sample-Proj ⚡</div>
+    <div class="footer-text">
+      מערכת ניהול מקומית עבור דף הכר את הצוות © 2026.
+    </div>
+  </footer>
+
+  <!-- Toast notification system -->
+  <div id="toast" class="toast-msg" aria-live="polite">פעולה בוצעה בהצלחה!</div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

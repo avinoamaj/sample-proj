@@ -1,0 +1,11 @@
+{
+  "name": "meet-the-team",
+  "version": "1.0.0",
+  "description": "דף הכר את הצוות בעיצוב נאו-ברוטליזם עם ממשק ניהול ב-PHP",
+  "main": "index.html",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Antigravity",
+  "license": "ISC"
+}
